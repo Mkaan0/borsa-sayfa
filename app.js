@@ -156,6 +156,7 @@ function ciz(v) {
       <div class="why">${esc(i.gerekce)}</div></div>`).join("") : '<div class="bos">Henüz işlem yok.</div>'}</div>
 
     ${v.gunluk ? `<h2>Ajanın son notu · ${esc(v.gunluk.ad)}</h2><div class="card md">${md(v.gunluk.metin)}</div>` : ""}
+    ${v.dersler ? `<h2>Ajanın dersleri</h2><div class="card md">${md(v.dersler)}</div>` : ""}
     ${v.rapor ? `<h2>Son haftalık rapor · ${esc(v.rapor.ad)}</h2><div class="card md">${md(v.rapor.metin)}</div>` : ""}
     <p class="muted small" style="margin-top:24px">Sanal para, gerçek fiyatlar. Yatırım tavsiyesi değildir.</p>`;
 
