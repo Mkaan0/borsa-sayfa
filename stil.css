@@ -1,0 +1,68 @@
+  :root {
+    color-scheme: dark;
+    --bg: #111214; --surface: #191a1d; --line: #2a2c31; --grid: #26282c;
+    --text: #efefef; --muted: #9c9c9c; --faint: #6d6f75;
+    --s1: #338ced; --s2: #e76624; --s3: #00a888;
+    --up: #2fbf71; --down: #eb6263;
+  }
+  @media (prefers-color-scheme: light) {
+    :root { color-scheme: light;
+      --bg: #f6f6f4; --surface: #ffffff; --line: #e4e4e0; --grid: #ececea;
+      --text: #191919; --muted: #666666; --faint: #9a9a96;
+      --s1: #257de0; --s2: #f47230; --s3: #00b894;
+      --up: #0f8a4a; --down: #c93636; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.45 -apple-system, "Segoe UI", Roboto, system-ui, sans-serif;
+    padding: max(16px, env(safe-area-inset-top)) 16px 40px; }
+  main { max-width: 720px; margin: 0 auto; }
+  h1 { font-size: 15px; font-weight: 600; margin: 0; letter-spacing: .02em; }
+  h2 { font-size: 13px; font-weight: 600; color: var(--muted); text-transform: uppercase;
+    letter-spacing: .06em; margin: 28px 0 10px; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 18px; }
+  .muted { color: var(--muted); } .small { font-size: 12px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+  .hero-num { font-size: 40px; font-weight: 650; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .hero-sub { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .up { color: var(--up); } .down { color: var(--down); }
+  .tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+  @media (min-width: 560px) { .tiles { grid-template-columns: repeat(4, 1fr); } }
+  .tile { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+  .tile b { display: block; font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .meter { height: 6px; background: var(--grid); border-radius: 4px; margin-top: 10px; position: relative; }
+  .meter i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: var(--s1); }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .legend span::before { content: ""; display: inline-block; width: 14px; height: 2px; vertical-align: middle;
+    margin-right: 6px; background: var(--c); border-radius: 1px; }
+  .chart { position: relative; }
+  svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .tip { position: absolute; pointer-events: none; background: var(--bg); border: 1px solid var(--line);
+    border-radius: 8px; padding: 8px 10px; font-size: 12px; white-space: nowrap; display: none;
+    font-variant-numeric: tabular-nums; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+  .tip div::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--c); margin-right: 6px; }
+  .tip div.h::before { display: none; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); font-size: 14px; }
+  th { font-size: 12px; color: var(--muted); font-weight: 500; }
+  td.r, th.r { text-align: right; }
+  tr:last-child td { border-bottom: 0; }
+  .item { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .item:last-child { border-bottom: 0; }
+  .item .why { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .tag { font-size: 11px; padding: 1px 6px; border-radius: 6px; border: 1px solid var(--line); color: var(--muted);
+    margin-right: 6px; }
+  .md { font-size: 14px; } .md h4 { margin: 14px 0 4px; font-size: 14px; }
+  .md p { margin: 4px 0; } .md ul { margin: 4px 0; padding-left: 18px; }
+  .md a { color: var(--s1); word-break: break-all; }
+  details summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+  #kilit { max-width: 360px; margin: 18vh auto 0; text-align: center; }
+  #kilit input[type=password] { width: 100%; font: inherit; padding: 12px 14px; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--surface); color: var(--text); margin: 16px 0 10px; }
+  button { font: inherit; font-weight: 600; width: 100%; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--s1); color: #fff; cursor: pointer; }
+  label { display: block; margin-top: 12px; color: var(--muted); font-size: 13px; }
+  #hata { color: var(--down); font-size: 13px; min-height: 18px; margin-top: 8px; }
+  .bos { color: var(--faint); font-size: 14px; }
+  #cikis { background: none; color: var(--muted); width: auto; padding: 0; font-weight: 400; font-size: 12px; }
